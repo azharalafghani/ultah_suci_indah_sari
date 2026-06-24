@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+    min-height:100vh;
+    overflow-y:auto;
+    padding:20px;
+}
+
+/* AMPL0P */
+#welcome{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.envelope{
+    position:relative;
+    width:300px;
+    height:200px;
+    cursor:pointer;
+}
+
+.base{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff8fab;
+    border-radius:0 0 15px 15px;
+}
+
+.flap{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ffb3c6;
+    clip-path:polygon(0 0,100% 0,50% 60%);
+    transform-origin:top;
+    transition:1s;
+}
+
+.open .flap{
+    transform:rotateX(180deg);
+}
+
+.click-text{
+    margin-top:20px;
+    font-size:18px;
+    color:#c2185b;
+    font-weight:bold;
+}
+
+/* LETTER */
+#letter{
+    display:none;
+    max-width:750px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+/* TITLE */
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:44px;
+    text-align:center;
+    color:#d63384;
+    margin-bottom:10px;
+}
+
+/* SLIDESHOW */
+.slideshow-container{
+    width:100%;
+    margin:15px auto;
+}
+
+.slide{
+    width:100%;
+    border-radius:15px;
+    display:none;
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+}
+
+.slide.active{
+    display:block;
+    animation:fade 1.2s;
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* CHAT STYLE */
+.chat-box{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:20px;
+}
+
+.chat{
+    padding:10px 14px;
+    border-radius:15px;
+    max-width:80%;
+    font-size:15px;
+    line-height:1.5;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+
+    opacity:0;
+    transform:translateY(10px);
+    transition:0.5s;
+}
+
+.me{
+    background:#dcf8c6;
+    align-self:flex-end;
+}
+
+/* MUSIC */
+.music-btn{
+    display:block;
+    margin:10px auto 15px;
+    padding:10px 20px;
+    border:none;
+    border-radius:30px;
+    background:#d63384;
+    color:white;
+    cursor:pointer;
+}
+
+/* HEART */
+.heart{
+    position:fixed;
+    color:#ff4d6d;
+    pointer-events:none;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);opacity:0;}
+    20%{opacity:.8;}
+    to{transform:translateY(-100px);opacity:0;}
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    .envelope{width:250px;height:170px;}
+    h1{font-size:36px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- AMPL0P -->
+<div id="welcome">
+    <div class="envelope" id="envelope" onclick="openPage()">
+        <div class="base"></div>
+        <div class="flap"></div>
+    </div>
+    <div class="click-text">💌 Klik Amplop Ini</div>
+</div>
+
+<!-- LETTER -->
+<div id="letter">
+
+<h1>Selamat Ulang Tahun Suci Indah Sari🎂</h1>
+
+<!-- SLIDESHOW -->
+<div class="slideshow-container">
+    <img class="slide active" src="1.jpeg">
+    <img class="slide" src="2.jpeg">
+    <img class="slide" src="3.jpeg">
+    <img class="slide" src="4.jpeg">
+</div>
+
+<button class="music-btn" onclick="toggleMusic()">🎵 Musik</button>
+
+<audio id="musik" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<!-- CHAT WHATSAPP -->
+<div class="chat-box">
+
+    <div class="chat me">Selamat Ulang Tahun</div>
+
+    <div class="chat me">Selamat ulang tahun untukmu.</div>
+
+    <div class="chat me">Di hari spesial ini, saya ingin mengucapkan doa dan harapan yang terbaik untuk perjalanan hidupmu ke depan.</div>
+
+    <div class="chat me">Semoga setiap langkah yang kamu ambil selalu diberi kemudahan, setiap keputusan yang kamu pilih membawa kebaikan, dan setiap impian yang kamu simpan perlahan dapat menjadi kenyataan.</div>
+
+    <div class="chat me">Semoga kamu selalu menemukan arah ketika hidup terasa membingungkan, tetap kuat saat menghadapi kesulitan, dan tidak pernah kehilangan harapan dalam keadaan apa pun.</div>
+
+    <div class="chat me">Semoga jalanmu dipenuhi oleh orang-orang baik, kesempatan-kesempatan baik, serta kebahagiaan yang tulus.</div>
+
+    <div class="chat me">Waktu telah membawa kita ke jalan yang berbeda. Ada cerita yang pernah kita jalani, ada kenangan yang pernah kita simpan, dan ada luka yang pernah hadir di antara semuanya.</div>
+
+    <div class="chat me">Namun hari ini, saya memilih untuk melepaskan segala yang memberatkan hati. Saya memaafkan semua luka yang pernah kamu berikan, bukan karena semuanya mudah untuk dilupakan, tetapi karena setiap orang berhak melanjutkan hidupnya dengan damai, termasuk saya dan kamu.</div>
+
+    <div class="chat me">Terima kasih untuk segala hal yang pernah menjadi bagian dari perjalanan hidup saya.</div>
+
+    <div class="chat me">Semoga apa pun yang sedang kamu perjuangkan saat ini diberikan kelancaran, dan semoga masa depanmu dipenuhi kebahagiaan, kesehatan, ketenangan, serta cinta yang layak untuk kamu dapatkan.</div>
+
+    <div class="chat me">Selamat bertambah usia.</div>
+
+    <div class="chat me">Semoga tahun ini menjadi awal dari banyak hal baik yang akan datang dalam hidupmu.</div>
+
+    <div class="chat me">Bahagia selalu, jaga dirimu baik-baik, dan semoga Tuhan senantiasa memudahkan setiap langkahmu menuju masa depan yang lebih indah. 🌷</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* OPEN PAGE */
+function openPage(){
+
+    document.getElementById("envelope").classList.add("open");
+
+    const musik = document.getElementById("musik");
+    musik.play();
+
+    setTimeout(()=>{
+        document.getElementById("welcome").style.display="none";
+        document.getElementById("letter").style.display="block";
+
+        startChat();
+        startSlider();
+
+        window.scrollTo(0,0);
+    },1000);
+}
+
+/* CHAT ANIMATION */
+function startChat(){
+
+    const chats = document.querySelectorAll(".chat");
+
+    chats.forEach((chat,i)=>{
+        setTimeout(()=>{
+            chat.style.opacity = "1";
+            chat.style.transform = "translateY(0)";
+        }, i * 1200);
+    });
+
+}
+
+/* SLIDESHOW */
+let current = 0;
+
+function startSlider(){
+
+    const slides = document.querySelectorAll(".slide");
+
+    setInterval(()=>{
+        slides[current].classList.remove("active");
+        current = (current + 1) % slides.length;
+        slides[current].classList.add("active");
+    },3000);
+}
+
+/* MUSIC */
+function toggleMusic(){
+    const musik = document.getElementById("musik");
+    musik.paused ? musik.play() : musik.pause();
+}
+
+/* HEART EFFECT */
+for(let i=0;i<40;i++){
+
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*20+10) + "px";
+    heart.style.animationDuration = (Math.random()*6+5) + "s";
+
+    document.body.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>
+
